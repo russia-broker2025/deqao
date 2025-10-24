@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - Жирный брокер</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            transform: translateY(-2px);
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            transition: all 0.3s ease;
+        }
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            transform: translateY(-2px);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .process-step {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+        .process-step.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .service-tab {
+            transition: all 0.3s ease;
+        }
+        .service-tab.active {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            color: white;
+        }
+        .service-content {
+            display: none;
+        }
+        .service-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-blue-900">
+                        <a href="index.html"><span class="gradient-text">Жирный брокер</span></a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Главная</a>
+                        <a href="about.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">О нас</a>
+                        <a href="services.html" class="text-blue-900 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Услуги</a>
+                        <a href="cases.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Кейсы</a>
+                        <a href="index.html#contact" class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">Контакты</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-blue-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Главная</a>
+                <a href="about.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">О нас</a>
+                <a href="services.html" class="block px-3 py-2 text-blue-900 font-medium">Услуги</a>
+                <a href="cases.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Кейсы</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-slate-800 mb-6">
+                    Профессиональные <span class="gradient-text">chargeback-услуги</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Комплексный подход к возврату средств. От консультации до полного возмещения убытков.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Tabs -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4 mb-12 scroll-reveal">
+                <button onclick="showService('chargeback')" id="tab-chargeback" class="service-tab active px-6 py-3 rounded-lg font-semibold">
+                    Chargeback
+                </button>
+                <button onclick="showService('legal')" id="tab-legal" class="service-tab px-6 py-3 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-blue-600">
+                    Юридическое сопровождение
+                </button>
+                <button onclick="showService('consultation')" id="tab-consultation" class="service-tab px-6 py-3 rounded-lg font-semibold bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-blue-600">
+                    Консультации
+                </button>
+            </div>
+
+            <!-- Chargeback Service -->
+            <div id="service-chargeback" class="service-content active">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="scroll-reveal">
+                        <h2 class="text-4xl font-bold text-slate-800 mb-6">Chargeback (возврат средств)</h2>
+                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                            <p>
+                                Chargeback - это процедура возврата средств через банковскую систему. 
+                                Мы помогаем клиентам оспорить транзакции и вернуть деньги, потерянные у мошеннических брокеров.
+                            </p>
+                            <p>
+                                Наша команда экспертов знает все тонкости работы с платежными системами Visa, 
+                                Mastercard и Мир. Мы подготовим все необходимые документы и представим 
+                                ваши интересы в банке и платежной системе.
+                            </p>
+                        </div>
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Работаем со всеми типами карт</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Срок рассмотрения от 15 дней</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Успешность 85-90%</span>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <button onclick="openCalculator()" class="btn-accent text-white px-8 py-3 rounded-lg font-semibold mr-4">
+                                Рассчитать стоимость
+                            </button>
+                            <a href="index.html#contact" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                                Получить консультацию
+                            </a>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal">
+                        <div class="bg-slate-50 rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Процесс работы</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4 mt-1">1</div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800 mb-2">Анализ ситуации</h4>
+                                        <p class="text-slate-600">Изучаем вашу историю транзакций и оцениваем перспективы возврата</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4 mt-1">2</div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800 mb-2">Подготовка документов</h4>
+                                        <p class="text-slate-600">Собираем все необходимые доказательства и оформляем заявление</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4 mt-1">3</div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800 mb-2">Подача заявления</h4>
+                                        <p class="text-slate-600">Отправляем заявление в банк и следим за его рассмотрением</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4 mt-1">4</div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800 mb-2">Получение возврата</h4>
+                                        <p class="text-slate-600">Контролируем зачисление средств на ваш счет</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Service -->
+            <div id="service-legal" class="service-content">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="scroll-reveal">
+                        <h2 class="text-4xl font-bold text-slate-800 mb-6">Юридическое сопровождение</h2>
+                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                            <p>
+                                Когда chargeback недостаточно, мы предоставляем полное юридическое сопровождение. 
+                                Наши адвокаты специализируются на финансовых спорах и имеют многолетний опыт 
+                                работы с мошенническими брокерами.
+                            </p>
+                            <p>
+                                Мы представляем интересы клиентов в судах, ведем переговоры с брокерами 
+                                и используем все доступные правовые механизмы для возврата ваших средств.
+                            </p>
+                        </div>
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Представительство в судах</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Переговоры с брокерами</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Правовая защита интересов</span>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <a href="index.html#contact" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                                Получить консультацию
+                            </a>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal">
+                        <div class="bg-slate-50 rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Возможности</h3>
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-blue-600 pl-6">
+                                    <h4 class="font-semibold text-slate-800 mb-2">Судебное взыскание</h4>
+                                    <p class="text-slate-600">Подготовка и подача исковых заявлений в суд</p>
+                                </div>
+                                <div class="border-l-4 border-blue-600 pl-6">
+                                    <h4 class="font-semibold text-slate-800 mb-2">Арбитражные разбирательства</h4>
+                                    <p class="text-slate-600">Участие в арбитраже при международных спорах</p>
+                                </div>
+                                <div class="border-l-4 border-blue-600 pl-6">
+                                    <h4 class="font-semibold text-slate-800 mb-2">Переговорный процесс</h4>
+                                    <p class="text-slate-600">Ведение переговоров с брокерами и их представителями</p>
+                                </div>
+                                <div class="border-l-4 border-blue-600 pl-6">
+                                    <h4 class="font-semibold text-slate-800 mb-2">Исполнительное производство</h4>
+                                    <p class="text-slate-600">Сопровождение исполнения судебных решений</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultation Service -->
+            <div id="service-consultation" class="service-content">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="scroll-reveal">
+                        <h2 class="text-4xl font-bold text-slate-800 mb-6">Консультации</h2>
+                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                            <p>
+                                Бесплатная консультация - это первый шаг к возврату ваших денег. 
+                                Мы внимательно изучим вашу ситуацию и дадим честную оценку перспектив.
+                            </p>
+                            <p>
+                                Наши эксперты помогут понять, какие действия нужно предпринять, 
+                                какие документы собрать и какой путь возврата будет оптимальным в вашем случае.
+                            </p>
+                        </div>
+                        <div class="mt-8 space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Бесплатная первичная консультация</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Оценка перспектив за 15 минут</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-slate-700">Разработка стратегии действий</span>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <a href="index.html#contact" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                                Получить консультацию
+                            </a>
+                        </div>
+                    </div>
+                    <div class="scroll-reveal">
+                        <div class="bg-slate-50 rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Что входит в консультацию</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-white rounded-lg">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800">Анализ документов</h4>
+                                        <p class="text-slate-600 text-sm">Изучение всех доступных документов и записей</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-white rounded-lg">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800">Оценка шансов</h4>
+                                        <p class="text-slate-600 text-sm">Честная оценка вероятности успешного возврата</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-white rounded-lg">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800">Ответы на вопросы</h4>
+                                        <p class="text-slate-600 text-sm">Разъяснение всех аспектов процедуры возврата</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center p-4 bg-white rounded-lg">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-slate-800">План действий</h4>
+                                        <p class="text-slate-600 text-sm">Пошаговая инструкция по возврату средств</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Тарифы и сроки</h2>
+                <p class="text-xl text-slate-600">Прозрачное ценообразование без скрытых платежей</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl p-8 text-center scroll-reveal">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Консультация</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-2">Бесплатно</div>
+                    <div class="text-slate-600 mb-6">0 ₽</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li>Анализ ситуации</li>
+                        <li>Оценка перспектив</li>
+                        <li>План действий</li>
+                        <li>Ответы на вопросы</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold w-full block">
+                        Получить
+                    </a>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 text-center scroll-reveal border-2 border-blue-600 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Популярный
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Chargeback</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-2">20%</div>
+                    <div class="text-slate-600 mb-6">от возвращенной суммы</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li>Подготовка документов</li>
+                        <li>Подача заявления</li>
+                        <li>Сопровождение процесса</li>
+                        <li>Гарантия результата</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn-accent text-white px-6 py-3 rounded-lg font-semibold w-full block">
+                        Выбрать
+                    </a>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl p-8 text-center scroll-reveal">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Юридическое сопровождение</h3>
+                    <div class="text-4xl font-bold text-blue-600 mb-2">30%</div>
+                    <div class="text-slate-600 mb-6">от возвращенной суммы</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li>Судебное представительство</li>
+                        <li>Переговоры с брокерами</li>
+                        <li>Правовая защита</li>
+                        <li>Полное сопровождение</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold w-full block">
+                        Выбрать
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="gradient-text">Жирный брокер</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        Профессиональные chargeback-услуги. Возвращаем деньги от мошеннических брокеров.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Chargeback</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Юридическое сопровождение</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Консультации</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Компания</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">О нас</a></li>
+                        <li><a href="cases.html" class="hover:text-white transition-colors">Кейсы</a></li>
+                        <li><a href="index.html#contact" class="hover:text-white transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Контакты</h4>
+                    <div class="space-y-2 text-slate-400">
+                        <div>Телефон: +7 (495) 123-45-67</div>
+                        <div>Email: info@zhirnybroker.ru</div>
+                        <div>Адрес: Москва, ул. Бизнес-центр, 123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 Жирный брокер. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Calculator Modal -->
+    <div id="calculator-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-slate-800">Калькулятор возврата</h3>
+                <button onclick="closeCalculator()" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Сумма потерянных средств</label>
+                    <input type="range" id="amount-slider" min="50000" max="10000000" value="500000" 
+                           class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-sm text-slate-500 mt-1">
+                        <span>50 тыс ₽</span>
+                        <span id="amount-display" class="font-semibold text-blue-600">500 тыс ₽</span>
+                        <span>10 млн ₽</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Тип мошенничества</label>
+                    <select id="fraud-type" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="forex">Форекс брокеры</option>
+                        <option value="crypto">Криптовалютные биржи</option>
+                        <option value="binary">Бинарные опционы</option>
+                        <option value="investment">Инвестиционные фонды</option>
+                        <option value="other">Другие схемы</option>
+                    </select>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <div class="text-center">
+                        <div class="text-sm text-slate-600 mb-1">Вероятность возврата</div>
+                        <div id="success-rate" class="text-3xl font-bold text-blue-600">85%</div>
+                        <div class="text-sm text-slate-600 mt-2">Срок: <span id="timeframe">30-45 дней</span></div>
+                    </div>
+                </div>
+                <button onclick="submitCalculation()" class="w-full btn-accent text-white py-3 rounded-lg font-semibold">
+                    Получить консультацию
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Service tabs functionality
+        function showService(serviceId) {
+            // Hide all service contents
+            document.querySelectorAll('.service-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-blue-100', 'hover:text-blue-600');
+            });
+            
+            // Show selected service content
+            document.getElementById('service-' + serviceId).classList.add('active');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById('tab-' + serviceId);
+            activeTab.classList.add('active');
+            activeTab.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-blue-100', 'hover:text-blue-600');
+        }
+    </script>
+</body>
+</html>

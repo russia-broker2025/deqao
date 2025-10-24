@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кейсы - Жирный брокер</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            transform: translateY(-2px);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .case-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .case-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            color: white;
+        }
+        .case-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .case-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+        .progress-bar.animate {
+            width: var(--progress);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-blue-900">
+                        <a href="index.html"><span class="gradient-text">Жирный брокер</span></a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Главная</a>
+                        <a href="about.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">О нас</a>
+                        <a href="services.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Услуги</a>
+                        <a href="cases.html" class="text-blue-900 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Кейсы</a>
+                        <a href="index.html#contact" class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">Контакты</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-blue-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Главная</a>
+                <a href="about.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">О нас</a>
+                <a href="services.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Услуги</a>
+                <a href="cases.html" class="block px-3 py-2 text-blue-900 font-medium">Кейсы</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-slate-800 mb-6">
+                    Успешные <span class="gradient-text">кейсы</span> возврата
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Реальные истории наших клиентов, которым мы помогли вернуть деньги от мошеннических брокеров.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="scroll-reveal">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="stat-cases">0</div>
+                    <div class="text-slate-600">Успешных кейсов</div>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="stat-amount">0</div>
+                    <div class="text-slate-600">Млн ₽ возвращено</div>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="stat-success">0</div>
+                    <div class="text-slate-600">% успешность</div>
+                </div>
+                <div class="scroll-reveal">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="stat-time">0</div>
+                    <div class="text-slate-600">Средний срок (дней)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-12 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4 scroll-reveal">
+                <button onclick="filterCases('all')" class="filter-btn active px-6 py-3 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-blue-100 hover:text-blue-600">
+                    Все кейсы
+                </button>
+                <button onclick="filterCases('forex')" class="filter-btn px-6 py-3 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-blue-100 hover:text-blue-600">
+                    Форекс
+                </button>
+                <button onclick="filterCases('crypto')" class="filter-btn px-6 py-3 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-blue-100 hover:text-blue-600">
+                    Криптовалюты
+                </button>
+                <button onclick="filterCases('binary')" class="filter-btn px-6 py-3 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-blue-100 hover:text-blue-600">
+                    Бинарные опционы
+                </button>
+                <button onclick="filterCases('investment')" class="filter-btn px-6 py-3 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-blue-100 hover:text-blue-600">
+                    Инвестиции
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="cases-grid">
+                <!-- Case 1 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="forex" onclick="openCaseModal('case1')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Форекс</span>
+                        <span class="text-green-600 font-bold">+2.3 млн ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от форекс-брокера MaxCapital</h3>
+                    <p class="text-slate-600 mb-4">
+                        Клиент потерял 2.3 миллиона рублей на торговле форекс через мошеннического брокера. 
+                        Удалось вернуть 100% средств через chargeback процедуру.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 35 дней</span>
+                        <span>2024</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 100%</div>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="crypto" onclick="openCaseModal('case2')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Криптовалюты</span>
+                        <span class="text-green-600 font-bold">+850 тыс ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от криптобиржи CryptoTrade</h3>
+                    <p class="text-slate-600 mb-4">
+                        Инвестор потерял 1.2 миллиона рублей на поддельной криптобирже. 
+                        Вернули 850 тысяч через юридическое сопровождение.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 52 дня</span>
+                        <span>2024</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 71%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 71%</div>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="binary" onclick="openCaseModal('case3')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-semibold">Бинарные опционы</span>
+                        <span class="text-green-600 font-bold">+1.5 млн ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от бинарного брокера BinaryPro</h3>
+                    <p class="text-slate-600 mb-4">
+                        Трейдер потерял 1.5 миллиона рублей на бинарных опционах. 
+                        Полный возврат средств через chargeback за 28 дней.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 28 дней</span>
+                        <span>2024</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 100%</div>
+                    </div>
+                </div>
+
+                <!-- Case 4 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="investment" onclick="openCaseModal('case4')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Инвестиции</span>
+                        <span class="text-green-600 font-bold">+3.2 млн ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от инвестиционного фонда GlobalInvest</h3>
+                    <p class="text-slate-600 mb-4">
+                        Клиент вложил 5 миллионов рублей в фальшивый инвестиционный фонд. 
+                        Вернули 3.2 миллиона через судебное взыскание.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 78 дней</span>
+                        <span>2023</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 64%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 64%</div>
+                    </div>
+                </div>
+
+                <!-- Case 5 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="forex" onclick="openCaseModal('case5')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">Форекс</span>
+                        <span class="text-green-600 font-bold">+950 тыс ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от брокера ForexElite</h3>
+                    <p class="text-slate-600 mb-4">
+                        Молодой трейдер потерял 1 миллион рублей. Вернули 950 тысяч через 
+                        комбинированный подход: chargeback + переговоры.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 42 дня</span>
+                        <span>2024</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 95%</div>
+                    </div>
+                </div>
+
+                <!-- Case 6 -->
+                <div class="case-card bg-slate-50 rounded-2xl p-6 scroll-reveal" data-category="crypto" onclick="openCaseModal('case6')">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Криптовалюты</span>
+                        <span class="text-green-600 font-bold">+4.1 млн ₽</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Возврат от DeFi-платформы CryptoMax</h3>
+                    <p class="text-slate-600 mb-4">
+                        Инвестор потерял 7 миллионов рублей в DeFi-афере. Сложный международный кейс, 
+                        вернули 4.1 миллиона через арбитраж.
+                    </p>
+                    <div class="flex items-center justify-between text-sm text-slate-500">
+                        <span>Срок: 95 дней</span>
+                        <span>2023</span>
+                    </div>
+                    <div class="mt-4">
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 59%"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1">Возврат: 59%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">Готовы вернуть ваши деньги?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Не теряйте время! Каждый день уменьшает шансы на успешный возврат. 
+                Получите бесплатную консультацию прямо сейчас.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                    Получить консультацию
+                </a>
+                <a href="services.html" class="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                    Узнать о услугах
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Modal -->
+    <div id="case-modal" class="case-modal">
+        <div class="bg-white rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 id="modal-title" class="text-3xl font-bold text-slate-800 mb-2"></h2>
+                        <div id="modal-category" class="inline-block px-3 py-1 rounded-full text-sm font-semibold mb-4"></div>
+                    </div>
+                    <button onclick="closeCaseModal()" class="text-slate-400 hover:text-slate-600 text-2xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">История случая</h3>
+                        <div id="modal-description" class="text-slate-600 space-y-4 mb-6"></div>
+                        
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Ход работы</h3>
+                        <div id="modal-process" class="space-y-4"></div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-slate-50 rounded-2xl p-6 mb-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4">Результаты</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Потерянная сумма:</span>
+                                    <span id="modal-lost" class="font-semibold text-slate-800"></span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Возвращено:</span>
+                                    <span id="modal-returned" class="font-semibold text-green-600"></span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Процент возврата:</span>
+                                    <span id="modal-percentage" class="font-semibold text-green-600"></span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Срок работы:</span>
+                                    <span id="modal-time" class="font-semibold text-slate-800"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 rounded-2xl p-6">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4">Использованные методы</h3>
+                            <div id="modal-methods" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <a href="index.html#contact" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                        Получить консультацию
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="gradient-text">Жирный брокер</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        Профессиональные chargeback-услуги. Возвращаем деньги от мошеннических брокеров.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Chargeback</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Юридическое сопровождение</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Консультации</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Компания</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">О нас</a></li>
+                        <li><a href="cases.html" class="hover:text-white transition-colors">Кейсы</a></li>
+                        <li><a href="index.html#contact" class="hover:text-white transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Контакты</h4>
+                    <div class="space-y-2 text-slate-400">
+                        <div>Телефон: +7 (495) 123-45-67</div>
+                        <div>Email: info@zhirnybroker.ru</div>
+                        <div>Адрес: Москва, ул. Бизнес-центр, 123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 Жирный брокер. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Case data
+        const casesData = {
+            case1: {
+                title: "Возврат от форекс-брокера MaxCapital",
+                category: "Форекс",
+                categoryClass: "bg-blue-100 text-blue-800",
+                lost: "2.3 млн ₽",
+                returned: "2.3 млн ₽",
+                percentage: "100%",
+                time: "35 дней",
+                description: [
+                    "Клиент обратился к нам после того, как потерял 2.3 миллиона рублей на торговле через брокера MaxCapital. Брокер отказался выводить средства и перестал выходить на связь.",
+                    "При анализе ситуации выяснилось, что компания не имела лицензии ЦБ РФ и использовала поддельные торговые данные. Все транзакции проходили через платежный процессор в офшорной зоне."
+                ],
+                process: [
+                    { step: 1, title: "Сбор доказательств", desc: "Собрали все документы и переписку с брокером" },
+                    { step: 2, title: "Анализ транзакций", desc: "Изучили все финансовые операции клиента" },
+                    { step: 3, title: "Подготовка заявления", desc: "Сформировали обоснованное заявление в банк" },
+                    { step: 4, title: "Подача chargeback", desc: "Отправили заявление в платежную систему" },
+                    { step: 5, title: "Сопровождение", desc: "Отслеживали статус и предоставляли дополнительные документы" }
+                ],
+                methods: ["Chargeback", "Анализ транзакций", "Документальное сопровождение"]
+            },
+            case2: {
+                title: "Возврат от криптобиржи CryptoTrade",
+                category: "Криптовалюты",
+                categoryClass: "bg-purple-100 text-purple-800",
+                lost: "1.2 млн ₽",
+                returned: "850 тыс ₽",
+                percentage: "71%",
+                time: "52 дня",
+                description: [
+                    "Инвестор вложил 1.2 миллиона рублей в криптовалютную биржу CryptoTrade, которая оказалась фальшивой. После пополнения счета биржа исчезла с деньгами клиентов.",
+                    "Кейс осложнялся тем, что транзакции проводились в криптовалюте и через несколько кошельков. Требовалось провести расследование и установить путь движения средств."
+                ],
+                process: [
+                    { step: 1, title: "Blockchain анализ", desc: "Отследили движение средств по блокчейну" },
+                    { step: 2, title: "Выявление оператора", desc: "Установили оператора платежной системы" },
+                    { step: 3, title: "Юридическое давление", desc: "Подали заявление в правоохранительные органы" },
+                    { step: 4, title: "Переговоры", desc: "Вели переговоры с представителями платформы" },
+                    { step: 5, title: "Частичный возврат", desc: "Добились возврата доступной части средств" }
+                ],
+                methods: ["Blockchain анализ", "Юридическое сопровождение", "Переговоры"]
+            },
+            case3: {
+                title: "Возврат от бинарного брокера BinaryPro",
+                category: "Бинарные опционы",
+                categoryClass: "bg-red-100 text-red-800",
+                lost: "1.5 млн ₽",
+                returned: "1.5 млн ₽",
+                percentage: "100%",
+                time: "28 дней",
+                description: [
+                    "Молодой трейдер потерял 1.5 миллиона рублей на торговле бинарными опционами через брокера BinaryPro. Брокер манипулировал котировками и не позволял выводить прибыль.",
+                    "Кейс оказался относительно простым, так как брокер использовал известную платежную систему с хорошей репутацией, что упростило процедуру chargeback."
+                ],
+                process: [
+                    { step: 1, title: "Анализ торговли", desc: "Изучили историю торговых операций" },
+                    { step: 2, title: "Выявление манипуляций", desc: "Доказали фальсификацию торговых данных" },
+                    { step: 3, title: "Быстрый chargeback", desc: "Подали заявление в кратчайшие сроки" },
+                    { step: 4, title: "Поддержка банка", desc: "Банк оперативно рассмотрел заявление" },
+                    { step: 5, title: "Полный возврат", desc: "Все средства возвращены клиенту" }
+                ],
+                methods: ["Chargeback", "Анализ торговых данных", "Быстрая реакция"]
+            }
+        };
+
+        // Filter functionality
+        function filterCases(category) {
+            const cards = document.querySelectorAll('.case-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-slate-200', 'text-slate-700', 'hover:bg-blue-100', 'hover:text-blue-600');
+            });
+            
+            event.target.classList.add('active');
+            event.target.classList.remove('bg-slate-200', 'text-slate-700', 'hover:bg-blue-100', 'hover:text-blue-600');
+            
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Modal functionality
+        function openCaseModal(caseId) {
+            const modal = document.getElementById('case-modal');
+            const caseData = casesData[caseId];
+            
+            if (!caseData) return;
+            
+            // Populate modal content
+            document.getElementById('modal-title').textContent = caseData.title;
+            document.getElementById('modal-category').textContent = caseData.category;
+            document.getElementById('modal-category').className = `inline-block px-3 py-1 rounded-full text-sm font-semibold mb-4 ${caseData.categoryClass}`;
+            
+            document.getElementById('modal-lost').textContent = caseData.lost;
+            document.getElementById('modal-returned').textContent = caseData.returned;
+            document.getElementById('modal-percentage').textContent = caseData.percentage;
+            document.getElementById('modal-time').textContent = caseData.time;
+            
+            // Description
+            const descContainer = document.getElementById('modal-description');
+            descContainer.innerHTML = caseData.description.map(p => `<p>${p}</p>`).join('');
+            
+            // Process
+            const processContainer = document.getElementById('modal-process');
+            processContainer.innerHTML = caseData.process.map(step => `
+                <div class="flex items-start">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4 mt-1">${step.step}</div>
+                    <div>
+                        <h4 class="font-semibold text-slate-800 mb-1">${step.title}</h4>
+                        <p class="text-slate-600 text-sm">${step.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Methods
+            const methodsContainer = document.getElementById('modal-methods');
+            methodsContainer.innerHTML = caseData.methods.map(method => `
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${method}</span>
+            `).join('');
+            
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseModal() {
+            const modal = document.getElementById('case-modal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('case-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCaseModal();
+            }
+        });
+
+        // Statistics animation
+        function animateStats() {
+            animateCounter('stat-cases', 500, 2000);
+            animateCounter('stat-amount', 50, 2000);
+            animateCounter('stat-success', 89, 2000);
+            animateCounter('stat-time', 45, 2000);
+        }
+
+        // Scroll reveal and stats animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    
+                    // Trigger stats animation
+                    if (entry.target.querySelector('#stat-cases')) {
+                        setTimeout(animateStats, 500);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-reveal elements
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Page transition
+        document.body.classList.add('loaded');
+    </script>
+</body>
+</html>

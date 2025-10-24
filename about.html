@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании - Жирный брокер</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            transform: translateY(-2px);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        .timeline-item.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-blue-900">
+                        <a href="index.html"><span class="gradient-text">Жирный брокер</span></a>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Главная</a>
+                        <a href="about.html" class="text-blue-900 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">О нас</a>
+                        <a href="services.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Услуги</a>
+                        <a href="cases.html" class="text-slate-600 hover:text-amber-500 px-3 py-2 text-sm font-medium transition-colors">Кейсы</a>
+                        <a href="index.html#contact" class="btn-primary text-white px-6 py-2 rounded-lg text-sm font-medium">Контакты</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-blue-900">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Главная</a>
+                <a href="about.html" class="block px-3 py-2 text-blue-900 font-medium">О нас</a>
+                <a href="services.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Услуги</a>
+                <a href="cases.html" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Кейсы</a>
+                <a href="index.html#contact" class="block px-3 py-2 text-slate-600 hover:text-blue-900">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-blue-50 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold text-slate-800 mb-6">
+                    Профессионалы в сфере <span class="gradient-text">chargeback</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Более 5 лет помогаем клиентам возвращать деньги от мошеннических брокеров. 
+                    Наша команда экспертов знает все тонкости финансовых споров.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">Наша история</h2>
+                    <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                        <p>
+                            Компания "Жирный брокер" была основана в 2020 году группой финансовых экспертов и юристов, 
+                            которые столкнулись с растущей проблемой мошенничества на финансовых рынках.
+                        </p>
+                        <p>
+                            Мы начали с простых консультаций, но быстро поняли, что клиентам нужна комплексная помощь - 
+                            от анализа ситуации до полного возврата средств. Так родилась наша система chargeback-услуг.
+                        </p>
+                        <p>
+                            За 5 лет работы мы помогли более чем 500 клиентам вернуть свои деньги на общую сумму 
+                            свыше 50 миллионов рублей. Наш опыт и экспертиза позволяют нам добиваться успеха 
+                            даже в самых сложных случаях.
+                        </p>
+                    </div>
+                </div>
+                <div class="scroll-reveal">
+                    <img src="resources/team.jpg" alt="Команда Жирный брокер" class="rounded-2xl shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Этапы развития</h2>
+                <p class="text-xl text-slate-600">Как мы росли и развивались</p>
+            </div>
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-blue-200"></div>
+                
+                <div class="space-y-12">
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-white rounded-lg p-6 shadow-lg">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">2020</div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Основание компании</h3>
+                                <p class="text-slate-600">Начали с консультаций по финансовым спорам. Первые 10 успешных кейсов.</p>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-white rounded-lg p-6 shadow-lg">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">2021</div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Расширение услуг</h3>
+                                <p class="text-slate-600">Добавили юридическое сопровождение и систему chargeback. 100 успешных возвратов.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-white rounded-lg p-6 shadow-lg">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">2022</div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Технологическое обновление</h3>
+                                <p class="text-slate-600">Внедрили систему автоматизированного анализа кейсов. Успешность выросла до 85%.</p>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8"></div>
+                        <div class="w-4 h-4 bg-blue-600 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8">
+                            <div class="bg-white rounded-lg p-6 shadow-lg">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">2023</div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Масштабирование</h3>
+                                <p class="text-slate-600">Расширили команду до 15 экспертов. Работаем с международными кейсами.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-center">
+                        <div class="w-1/2 pr-8 text-right">
+                            <div class="bg-white rounded-lg p-6 shadow-lg">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">2024</div>
+                                <h3 class="text-xl font-semibold text-slate-800 mb-2">Лидер рынка</h3>
+                                <p class="text-slate-600">Более 500 успешных кейсов. Признаны лучшей chargeback-компанией в России.</p>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 bg-amber-500 rounded-full border-4 border-white shadow-lg z-10"></div>
+                        <div class="w-1/2 pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Наша команда</h2>
+                <p class="text-xl text-slate-600">Опытные эксперты в сфере финансового права</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Алексей Петров</h3>
+                    <div class="text-amber-600 font-semibold mb-4">Генеральный директор</div>
+                    <p class="text-slate-600">
+                        12 лет в финансовом секторе. Эксперт по chargeback и банковским спорам. 
+                        Сертифицированный специалист Visa и Mastercard.
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Мария Иванова</h3>
+                    <div class="text-amber-600 font-semibold mb-4">Юридический директор</div>
+                    <p class="text-slate-600">
+                        Адвокат с 15-летним опытом. Специализация - финансовое право и международные споры. 
+                        Член Ассоциации юристов России.
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-slate-50 rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Дмитрий Соколов</h3>
+                    <div class="text-amber-600 font-semibold mb-4">Технический директор</div>
+                    <p class="text-slate-600">
+                        Эксперт в области финансовых технологий. Разработал систему автоматизированного анализа 
+                        транзакций и выявления мошенничества.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Наши ценности</h2>
+                <p class="text-xl text-slate-600">Принципы, которым мы следуем в работе</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Честность</h3>
+                    <p class="text-slate-600">Открыто говорим о перспективах дела и возможных рисках</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Результат</h3>
+                    <p class="text-slate-600">Работаем по результату - платите только за успешный возврат</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Конфиденциальность</h3>
+                    <p class="text-slate-600">Гарантируем полную защиту ваших данных и информации</p>
+                </div>
+                
+                <div class="text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Профессионализм</h3>
+                    <p class="text-slate-600">Команда сертифицированных экспертов с многолетним опытом</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 bg-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold mb-6">Готовы вернуть ваши деньги?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Не откладывайте решение проблемы. Чем раньше вы обратитесь, тем выше шансы на успешный возврат средств.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                    Получить консультацию
+                </a>
+                <a href="services.html" class="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-4 rounded-lg font-semibold text-lg transition-all">
+                    Узнать о услугах
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="gradient-text">Жирный брокер</span>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        Профессиональные chargeback-услуги. Возвращаем деньги от мошеннических брокеров.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Chargeback</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Юридическое сопровождение</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Консультации</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Компания</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">О нас</a></li>
+                        <li><a href="cases.html" class="hover:text-white transition-colors">Кейсы</a></li>
+                        <li><a href="index.html#contact" class="hover:text-white transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Контакты</h4>
+                    <div class="space-y-2 text-slate-400">
+                        <div>Телефон: +7 (495) 123-45-67</div>
+                        <div>Email: info@zhirnybroker.ru</div>
+                        <div>Адрес: Москва, ул. Бизнес-центр, 123</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2025 Жирный брокер. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-reveal elements
+        document.querySelectorAll('.scroll-reveal, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Page transition
+        document.body.classList.add('loaded');
+    </script>
+</body>
+</html>
